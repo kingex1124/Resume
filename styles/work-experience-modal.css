@@ -86,6 +86,25 @@
   flex: 1;
 }
 
+.parent-modal-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.parent-modal-title span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.company-logo {
+  width: 3rem;
+  height: 3rem;
+  flex: 0 0 3rem;
+  object-fit: contain;
+}
+
 .modal-close-btn {
   background: none;
   border: none;
@@ -94,6 +113,7 @@
   cursor: pointer;
   padding: 0;
   width: 2.5rem;
+  flex-shrink: 0;
   height: 2.5rem;
   display: flex;
   justify-content: center;
@@ -394,6 +414,12 @@
     font-size: 1.1rem;
     margin: 0;
     padding-right: 3rem;
+  }
+
+  .company-logo {
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-basis: 2.25rem;
   }
 
   .modal-close-btn {

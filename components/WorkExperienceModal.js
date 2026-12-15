@@ -7,6 +7,14 @@ import { LinkCardModule } from './LinkCardModule.js';
 
 export class WorkExperienceModal {
   static currentStack = []; // 對話框堆疊，儲存 { type, content }
+  static companyLogos = {
+    C001: './images/logos/C001.jpg',
+    C003: './images/logos/C003.PNG',
+    C004: './images/logos/C004.jpg',
+    C005: './images/logos/C005.jpg',
+    C007: './images/logos/C007.webp',
+    C008: './images/logos/C008.svg'
+  };
 
   /**
    * 初始化模態框
@@ -86,11 +94,15 @@ export class WorkExperienceModal {
     const periodLabel = options.periodLabel || 'Period';
     const workingDaysLabel = options.workingDaysLabel || 'Working Days';
     const rolesLabel = options.rolesLabel || 'Role/Content';
+    const logo = this.companyLogos[parentData.id];
 
     return `
       <div class="modal-content parent-modal">
         <div class="modal-header">
-          <h2>${parentData.company.name}</h2>
+          <h2 class="parent-modal-title">
+            ${logo ? `<img class="company-logo" src="${logo}" alt="">` : ''}
+            <span>${this._escapeHTML(parentData.company.name)}</span>
+          </h2>
           <button class="modal-close-btn">×</button>
         </div>
         
