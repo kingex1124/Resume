@@ -9,11 +9,14 @@ export class WorkExperienceModal {
   static currentStack = []; // 對話框堆疊，儲存 { type, content }
   static companyLogos = {
     C001: './images/logos/C001.jpg',
+    C002: './images/logos/C002.svg',
     C003: './images/logos/C003.PNG',
     C004: './images/logos/C004.jpg',
     C005: './images/logos/C005.jpg',
+    C006: './images/logos/C006.svg',
     C007: './images/logos/C007.webp',
-    C008: './images/logos/C008.svg'
+    C008: './images/logos/C008.svg',
+    C009: './images/logos/C009.svg'
   };
 
   /**
@@ -94,13 +97,16 @@ export class WorkExperienceModal {
     const periodLabel = options.periodLabel || 'Period';
     const workingDaysLabel = options.workingDaysLabel || 'Working Days';
     const rolesLabel = options.rolesLabel || 'Role/Content';
-    const logo = this.companyLogos[parentData.id];
+    const configuredLogo = parentData.company.logo || parentData.company.logoUrl;
+    const logo = typeof configuredLogo === 'string' && configuredLogo.trim()
+      ? configuredLogo.trim().replace(/\\/g, '/')
+      : this.companyLogos[parentData.id];
 
     return `
       <div class="modal-content parent-modal">
         <div class="modal-header">
           <h2 class="parent-modal-title">
-            ${logo ? `<img class="company-logo" src="${logo}" alt="">` : ''}
+            ${logo ? `<img class="company-logo" src="${this._escapeHTML(logo)}" alt="">` : ''}
             <span>${this._escapeHTML(parentData.company.name)}</span>
           </h2>
           <button class="modal-close-btn">×</button>
