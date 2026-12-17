@@ -26,7 +26,8 @@ export class Navigation {
       ],
       currentLanguage = 'zh-TW',
       onLanguageChange = null,
-      onLogout = null
+      onLogout = null,
+      onDownloadPdf = null
     } = options;
     
     const container = document.getElementById(containerId);
@@ -42,7 +43,7 @@ export class Navigation {
     const menuItems = this.getMenuItemsByLanguage(navigationTranslations);
     
     // 3. 建立導覽欄 HTML
-    container.innerHTML = this._buildNavHTML(menuItems, languages);
+    container.innerHTML = this._buildNavHTML(menuItems, languages, !!onDownloadPdf);
     
     // 4. 綁定事件
     this._bindEvents({
@@ -50,6 +51,7 @@ export class Navigation {
       currentLanguage,
       onLanguageChange,
       onLogout,
+      onDownloadPdf,
       translations: navigationTranslations
     });
   }
@@ -61,7 +63,7 @@ export class Navigation {
    * @returns {string} HTML 字串
    * @private
    */
-  static _buildNavHTML(menuItems, languages) {
+  static _buildNavHTML(menuItems, languages, showDownloadPdf = false) {
     const menuItemsHTML = menuItems
       .map((item, idx) => `<a href="${item.url}" class="nav-menu-item" data-menu-id="${idx}" data-url="${item.url}">${item.label}</a>`)
       .join('');
@@ -92,6 +94,7 @@ export class Navigation {
           
           <!-- Right Section: Language Selector & Logout -->
           <div class="nav-right">
+            ${showDownloadPdf ? '<button id="download-pdf-btn" class="download-pdf-button" type="button">下載 PDF</button>' : ''}
             <div class="language-selector">
               <label for="language-select" class="language-label" data-i18n-key="navigation.language">語言:</label>
               <select id="language-select" class="language-dropdown">
@@ -112,7 +115,9 @@ export class Navigation {
    * @private
    */
   static _bindEvents(callbacks) {
-    const { languages, currentLanguage, onLanguageChange, onLogout, translations } = callbacks;
+    const { languages, currentLanguage, onLanguageChange, onLogout, onDownloadPdf, translations } = callbacks;
+
+    document.getElementById('download-pdf-btn')?.addEventListener('click', () => onDownloadPdf?.());
     
     // 初始化時更新 i18n 元素
     if (translations && translations.navigation) {
@@ -329,6 +334,10 @@ export class Navigation {
       const logoutBtn = document.getElementById('logout-btn');
       if (logoutBtn && translations.navigation?.logout) {
         logoutBtn.textContent = translations.navigation.logout;
+      }
+      const pdfBtn = document.getElementById('download-pdf-btn');
+      if (pdfBtn && translations.navigation?.downloadPdf) {
+        pdfBtn.textContent = translations.navigation.downloadPdf;
       }
     } catch (err) {
       console.error('❌ _updateI18nElements 發生錯誤:', err);

@@ -1,0 +1,26 @@
+.pdf-export-dialog {
+  margin: auto;
+  width: min(90vw, 30rem);
+  padding: 1.5rem;
+  border: 0;
+  border-radius: 8px;
+  color: #2c3e50;
+  box-shadow: 0 4px 20px #0004;
+}
+
+.pdf-export-dialog::backdrop { background: #0008; }
+.pdf-export-dialog h2 { font-size: 1.25rem; margin-bottom: 0.75rem; }
+.pdf-export-dialog p { line-height: 1.5; color: #555; }
+.pdf-export-options { display: grid; gap: 0.6rem; margin-top: 1.25rem; }
+.pdf-export-options button {
+  padding: 0.7rem 1rem;
+  border: 1px solid #247db7;
+  border-radius: 4px;
+  background: #fff;
+  color: #205f89;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+.pdf-export-options button:hover { background: #edf6fc; }
+#download-pdf-btn:disabled { opacity: 0.6; cursor: wait; }

@@ -13,6 +13,7 @@ import { Navigation } from '../components/Navigation.js';
 import { WorkExperienceTable } from '../components/WorkExperienceTable.js';
 import { LoginComponent } from '../components/LoginComponent.js';
 import { LoadingAndErrorComponent } from '../components/LoadingAndErrorComponent.js';
+import { PdfExport } from '../components/PdfExport.js';
 
 export class WorkExperienceService {
   //#region 變數宣告
@@ -219,6 +220,7 @@ export class WorkExperienceService {
         containerId: 'navigation',
         currentLanguage: this.#appState.currentLanguage,
         onLanguageChange: (lang) => this.handleLanguageChange(lang),
+        onDownloadPdf: () => PdfExport.chooseWorkExperience(this.#appState, this._getModalLabelOptions()),
         onLogout: () => this.handleLogout()
       });
 
@@ -651,6 +653,7 @@ export class WorkExperienceService {
       periodLabel: modalTexts.periodLabel || 'Period',
       workingDaysLabel: modalTexts.workingDaysLabel || 'Working Days',
       roleLabel: modalTexts.roleLabel || 'Job Role',
+      contentLabel: modalTexts.contentLabel || 'Details',
       rolesLabel: modalTexts.rolesLabel || modalTexts.roleLabel || 'Role/Content'
     };
   }

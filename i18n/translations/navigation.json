@@ -4,6 +4,7 @@
       "home": "首頁",
       "resume": "履歷表",
       "workExperience": "工作經歷",
+      "downloadPdf": "下載 PDF",
       "logout": "登出",
       "language": "語言",
       "confirmLogout": "確定要登出嗎？"
@@ -14,6 +15,7 @@
       "home": "ホーム",
       "resume": "履歴書",
       "workExperience": "職務経歴",
+      "downloadPdf": "PDF を保存",
       "logout": "ログアウト",
       "language": "言語",
       "confirmLogout": "ログアウトしてもよろしいですか？"
@@ -24,6 +26,7 @@
       "home": "Home",
       "resume": "Resume",
       "workExperience": "Work Experience",
+      "downloadPdf": "Download PDF",
       "logout": "Logout",
       "language": "Language",
       "confirmLogout": "Are you sure you want to logout?"

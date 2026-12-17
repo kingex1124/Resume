@@ -221,6 +221,10 @@ export class ResumeService {
         containerId: 'navigation',
         currentLanguage: this.#appState.currentLanguage,
         onLanguageChange: (lang) => this.handleLanguageChange(lang),
+        onDownloadPdf: async () => {
+          const { PdfExport } = await import('../components/PdfExport.js');
+          await PdfExport.downloadResume(this.#appState.currentLanguage);
+        },
         onLogout: () => this.handleLogout()
       });
 
